@@ -1,0 +1,39 @@
+<!doctype html><html lang="fr" class="page"><meta charset="utf-8"><title>Page riche</title>
+<link rel="stylesheet" href="http://localhost:8767/distant.css">
+<style>
+:root{--fond:#ffffff;--encre:#1a1a1a;--ligne:1px solid #ddd;--brut:255, 255, 255;--hsl:0 0% 100%;--hslt:222 47% 11%;--alias:var(--fond);--ok:0.985 0 0;--deg:linear-gradient(#fff,#eee);--tw:1}
+*{box-sizing:border-box}
+body{margin:0;font:16px sans-serif;background:var(--fond);color:var(--encre)}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}
+.grille>*{padding:8px;min-height:44px}
+#alias{background:var(--alias)} #brut{background-color:rgba(var(--brut),.9)} #hsl{background:hsl(var(--hsl));color:hsl(var(--hslt))}
+#ok{background:oklch(var(--ok))} #deg{background:var(--deg)} #ligne{border:var(--ligne)}
+#tw{background-color:rgb(255 255 255 / var(--tw));color:rgb(17 24 39 / var(--tw))}
+#mix{background:color-mix(in srgb, var(--fond) 90%, black)}
+#bouton{background:#1a73e8;color:#fff} #jaune{background:#ffeb3b;color:#000}
+#survol:hover{background:rgba(0,0,0,.05)}
+@media (min-width:100px){#media{background:#f0f0f0}} @layer x{#couche{background:#fff}} @supports (color:red){#sup{background:#fff}}
+#prio{background:#fff} .page #prio{background:transparent}
+#ordre{background:#fff} #ordre{background:none}
+.imb{background:#fff; & span{color:#222; background:#eee}}
+#clip{background:linear-gradient(90deg,#123,#345);-webkit-background-clip:text;color:transparent}
+#menu{display:none;position:absolute;top:60px;left:400px;width:200px;height:120px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);color:#222} #menu.ouvert{display:block}
+#menunoir{display:none;position:absolute;top:60px;left:640px;width:200px;height:120px;background:#1b1b1b;color:#eee} #menunoir.ouvert{display:block}
+#canal{--h:210;background:hsl(var(--h) 40% 96%);color:hsl(var(--h) 40% 10%)}
+</style>
+<body><div class="grille">
+<div id="alias">alias</div><div id="brut">brut</div><div id="hsl">hsl</div><div id="ok">oklch</div><div id="deg">degrade</div><div id="ligne">ligne</div><div id="tw">tailwind</div><div id="mix">mix</div>
+<div id="bouton">bouton</div><div id="jaune">jaune</div><div id="survol">survol</div><div id="media">media</div><div id="couche">couche</div><div id="sup">supports</div><div id="prio">prio</div><div id="ordre">ordre</div>
+<div class="imb" id="imb">a <span id="imbs">span</span></div><div id="clip">texte en degrade</div><div id="distant" class="distant">distant</div><div id="distant2" class="distant2">distant2</div>
+<div id="inline" style="background:#fff;color:#111">inline</div><div id="inlinevar" style="--perso:#fff;background:var(--perso)">inline var</div><div id="canal">canal</div><div id="emotion" class="em">emotion</div>
+<table bgcolor="#ffffff" id="vieux"><tr><td><font color="#000000" id="font">font</font></td></tr></table>
+<div><svg id="icone" width="24" height="24" viewBox="0 0 24 24"><path d="M2 2h20v20H2z"/></svg><svg id="icone2" width="24" height="24"><path fill="#222" d="M2 2h20v20H2z"/></svg></div>
+<x-carte id="hote"></x-carte><div id="adopte" class="adopte">adoptee</div></div>
+<button id="b" onclick="menu.classList.toggle('ouvert');menunoir.classList.toggle('ouvert')">Compte</button>
+<div id="menu">Menu clair</div><div id="menunoir">Menu noir</div>
+<script>
+customElements.define('x-carte', class extends HTMLElement { connectedCallback() { this.attachShadow({mode:'open'}).innerHTML = '<style>div{background:#fff;color:#111;padding:8px}</style><div id="d">composant</div>'; } });
+const f = new CSSStyleSheet(); f.replaceSync('.adopte{background:#fff;color:#111}'); document.adoptedStyleSheets = [f];
+const s = document.createElement('style'); document.head.append(s); setTimeout(() => s.sheet.insertRule('.em{background:#fff;color:#111}', 0), 400);
+const h = document.createElement('div'); h.id = 'extension'; document.documentElement.append(h); h.attachShadow({mode:'closed'}).innerHTML = '<div style="position:fixed;right:10px;bottom:10px;width:80px;height:40px;background:#fff">ext</div>';
+</script></body></html>

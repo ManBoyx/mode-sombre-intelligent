@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Mode sombre</title>
+  <link rel="stylesheet" href="menu.css">
+</head>
+<body class="menu">
+  <section id="etat" class="etat" role="status">
+    <div id="hote" class="hote"></div>
+    <h1 id="titre">Un instant…</h1>
+    <p id="raison"></p>
+  </section>
+  <section id="site" class="groupe choix" aria-label="Sur ce site" hidden>
+    <div class="titre">Sur ce site</div>
+    <button type="button" data-choix="auto">Automatique<small>L'extension vérifie avant d'agir</small></button>
+    <button type="button" data-choix="toujours">Toujours repeindre<small>Même si le site est déjà sombre</small></button>
+    <button type="button" data-choix="jamais">Ne pas toucher<small>La page reste comme elle est</small></button>
+  </section>
+  <section id="moteur" class="groupe" aria-label="Moteur" hidden>
+    <div class="titre">Ça s'affiche mal ? Change de moteur</div>
+    <div class="segments">
+      <button type="button" data-moteur="principal">Principal</button>
+      <button type="button" data-moteur="secours">Secours</button>
+      <button type="button" data-moteur="urgence">Urgence</button>
+    </div>
+  </section>
+  <section id="fond" class="groupe" aria-label="Couleur du fond">
+    <div class="titre">Fond des pages repeintes</div>
+    <div class="segments">
+      <button type="button" data-fond="noir">Noir</button>
+      <button type="button" data-fond="sombre">Sombre</button>
+      <button type="button" data-fond="anthracite">Anthracite</button>
+    </div>
+  </section>
+  <div class="pied">
+    <button type="button" id="tous">Tous mes sites</button>
+    <button type="button" id="couper"></button>
+  </div>
+  <script src="commun.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>

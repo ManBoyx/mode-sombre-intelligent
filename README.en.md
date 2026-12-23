@@ -1,51 +1,57 @@
 [Français](README.md) · **English**
 
-# Smart Dark Mode
+# Smart Dark Mode 2
 
-Darkens light pages and **leaves already-dark ones alone**.
+Darkens light sites by recomputing their colors, and steps back everywhere it has nothing to do.
+Everything is computed in the browser: no AI, no data sent.
 
 ## Installation
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. **Load unpacked** and choose this folder.
-3. Reload tabs that are already open (a freshly installed extension is not injected into pages that are already loaded).
+1. `chrome://extensions`: turn on **Developer mode**.
+2. **Load unpacked** and choose this folder (or ↻ if it is already there).
+3. Reload tabs that are already open.
 
-## Behavior
-| Situation | What the extension does |
-|---|---|
-| Page already dark | **Nothing.** No filter, the page is strictly identical (tested pixel for pixel). |
-| Light page | Page inversion: dark background, light text, hues preserved. |
-| Already-dark block inside a light page (code, banner…) | Left as is. |
-| Images, videos, canvas, iframes, image backgrounds | Left as is. |
-| The site switches to dark by itself (theme button, late load) | The extension steps back. |
-| Site already seen as light | Darkened from the first frame, no white flash. |
+## When does it act?
+These questions are asked in order, stopping at the first "yes":
 
-Detection measures background colors across the whole visible area (25 points), looks at the page body's background and,
-if the screen is covered by images, at the text color. The page's own colors are never modified, so the measurement
-stays valid while the filter is active.
+1. Did you set this site by hand? Your choice is applied.
+2. Does another extension handle the theme? It stays in charge.
+3. Is the site already dark, or turning dark? Nothing is changed.
+4. Otherwise, the page is repainted.
 
-## Usage
-- **Icon**: master switch, page state, "Disable on this site" button. An **ON** badge appears on the icon when the page is darkened.
-- **Alt+Shift+D**: toggles dark mode on the current site (changeable in `chrome://extensions/shortcuts`).
-- Changes apply live, without reloading the page.
+Recognized extensions: Vitrail (`data-vitrail` marker), SpoPlus on Spotify, Enhancer for YouTube when a theme is active,
+Dark Reader and Stylus. To add one: `TABLE_VOISINS` in `commun.js`.
+
+## The three engines
+The result is checked on screen, and the next engine takes over if the page is still light or takes more than 8 seconds.
+
+| Engine | Method | File |
+|---|---|---|
+| Main | Reads the site's CSS rules and places a dark copy right after them. Images untouched, menus already dark before they open. | `repeint.js`, `couleurs.js` |
+| Backup | Looks at each element and fixes those still light or unreadable. Also assists the main engine. | `secours.js` |
+| Emergency | Negative of the page, as in version 1, with hidden menus taken into account. | `urgence.js` |
+
+Also: black logos and text over photos (`images.js`), menus one shade above the page (`menus.js`), work split into 12 ms
+slices during loading, then 4 ms (`cadence.js`). These files are only loaded in pages to be repainted.
+
+## Settings
+- Icon: Automatic, Always repaint or Leave alone, engine choice, black, dark or anthracite background.
+- "Tous mes sites": the list of what you set by hand.
+- **Alt+Shift+D**: leave the current site alone, or go back to automatic.
+
+The interface is in French.
 
 ## Known limitations
-- Rendering relies on an inversion filter with hue rotation. Areas left untouched (images, dark blocks) keep their colors
-  with **the same slight softening as the rest of the page** (≈ −10 %), and **highly saturated** colors are shifted a little
-  (up to ≈ 20/255 on a pure green or blue).
-- The scrollbar stays light.
-- Dark PNG icons or logos on a transparent background are left as they are, so they are hard to read on a dark background
-  (SVGs, however, are inverted).
-- On the very first load of a site the page may stay light for a moment: the site is only remembered after the first analysis.
-- A site whose dark background comes from an intermediate element may be classified "light"; it is then darkened while its
-  dark blocks are left intact, which changes its look very little.
-- `chrome://` pages, the Web Store and local files are not handled.
+- Content drawn in a canvas (Google Docs, Figma) and light images stay light.
+- A site that forces its colors with `!important` on its elements falls back to the emergency engine.
+- `chrome://` pages, the extension store and local files are not handled.
+
+## Permissions
+`management`: see the list of your extensions. Site access: re-read style sheets hosted on another server.
 
 ## Tests
-    node test/browser.test.mjs    # real headless Helium, real screenshots, measured colors
+    node test/browser.test.mjs    # real headless Helium, screenshots and measured colors
 
-To look at the rendering on real sites:
-
-    SHOT_DIR=/folder SHOT_URLS=https://example.com/,https://lobste.rs/ node test/browser.test.mjs
+On real sites: `SHOT_DIR=/folder SHOT_URLS=https://a.com/,https://b.com/ node test/browser.test.mjs`
 
 ## License
 [MIT](LICENSE).

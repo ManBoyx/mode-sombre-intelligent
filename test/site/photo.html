@@ -1,0 +1,5 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Photo</title><body style="background:#fff;margin:0;font:24px sans-serif;color:#111">
+<div style="position:relative;width:400px;height:240px"><img id="claire" width="400" height="240" alt=""><p id="tc" style="pointer-events:none;position:absolute;top:10px;left:20px;margin:0">Texte sur photo claire</p></div>
+<div style="position:relative;width:400px;height:240px"><img id="foncee" width="400" height="240" alt=""><p id="tf" style="position:absolute;top:10px;left:20px;margin:0;color:#fff">Texte sur photo foncée</p></div>
+<img id="logo" width="120" height="40" alt=""><p id="n">Texte normal</p>
+<script>for(const [i,f] of [['claire','#f3e6d5'],['foncee','#203040'],['logo',null]]){const c=document.createElement('canvas');c.width=120;c.height=40;const x=c.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,120,40)}else{x.fillStyle='#111';x.font='bold 34px sans-serif';x.fillText('LOGO',4,33)}document.getElementById(i).src=c.toDataURL()}</script></body></html>

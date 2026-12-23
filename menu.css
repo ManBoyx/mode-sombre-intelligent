@@ -1,0 +1,46 @@
+/* Noir, aplats, une seule couleur vive : l'ambre, réservé aux pages que l'extension repeint vraiment. */
+:root { color-scheme: dark; --fond: #000; --bloc: #161616; --bloc2: #242424; --texte: #f4f4f4; --doux: #ababab; --repeint: #ffd166; --sur-repeint: #1d1500; --calme: #17263b; --sur-calme: #e6f0ff; --ressort: linear(0, .22 8%, .62 20%, .92 33%, 1.03 45%, 1.04 54%, 1.01 72%, 1); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.4 system-ui, "Noto Sans", sans-serif; }
+h1, h2, p { margin: 0; }
+button, select { font: inherit; color: inherit; border: 0; cursor: pointer; }
+button { min-height: 44px; padding: 8px 16px; border-radius: 16px; background: var(--bloc); font-weight: 600; transition: background-color .15s, scale .3s var(--ressort); }
+button:hover { background: var(--bloc2); }
+button:active { scale: .97; }
+:focus-visible { outline: 2px solid var(--repeint); outline-offset: 2px; }
+.segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--bloc); border-radius: 18px; }
+.segments button { min-height: 38px; padding: 4px 8px; border-radius: 14px; background: none; font-size: 14px; }
+.segments button:hover { background: var(--bloc2); }
+[aria-pressed=true], .segments [aria-pressed=true] { background: var(--texte); color: #000; }
+[aria-pressed=true]:hover, .segments [aria-pressed=true]:hover { background: var(--texte); }
+.titre { font-size: 14px; font-weight: 600; color: var(--doux); }
+
+/* menu de l'icône */
+.menu { width: 348px; padding: 12px; display: grid; gap: 11px; }
+.etat { padding: 16px 18px; min-height: 118px; border-radius: 26px; background: var(--calme); color: var(--sur-calme); display: flex; flex-direction: column; gap: 6px; }
+.etat[data-ton=repeint] { background: var(--repeint); color: var(--sur-repeint); }
+.etat[data-ton=coupe] { background: var(--bloc); color: var(--texte); }
+.etat .hote { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.etat h1 { font-size: 28px; line-height: 1.08; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+.etat p { margin-top: auto; font-size: 14px; }
+.groupe { display: grid; gap: 6px; }
+.choix button { text-align: left; padding: 7px 16px; }
+.choix small { display: block; font-size: 13px; font-weight: 400; color: var(--doux); }
+.choix [aria-pressed=true] small { color: #333; }
+.pied { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+/* page « Tous mes sites » */
+.page { max-width: 880px; margin: 0 auto; padding: 56px 24px 80px; display: grid; gap: 40px; }
+.page h1 { font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -.035em; }
+.page h2 { font-size: 22px; font-weight: 800; letter-spacing: -.015em; margin-bottom: 12px; }
+.page .lede { color: var(--doux); max-width: 60ch; margin-top: 12px; }
+.ligne { display: grid; grid-template-columns: minmax(0, 1fr) 190px 190px 44px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid #262626; }
+.ligne b { overflow-wrap: anywhere; }
+.ligne select { width: 100%; min-height: 40px; padding: 0 12px; border-radius: 13px; background: var(--bloc); }
+.ligne button { padding: 0; min-height: 40px; }
+.voisin { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid #262626; }
+.voisin span { color: var(--doux); }
+.vide { color: var(--doux); }
+@media (max-width: 640px) { .ligne { grid-template-columns: 1fr 1fr; } .ligne b { grid-column: 1 / -1; } .voisin { grid-template-columns: 1fr; gap: 2px; } .page h1 { font-size: 38px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,28 +1,24 @@
 {
   "manifest_version": 3,
   "name": "Mode sombre intelligent",
-  "version": "1.0.0",
-  "description": "Assombrit les pages claires, laisse intactes les pages déjà sombres et les blocs déjà sombres.",
-  "action": {
-    "default_title": "Mode sombre intelligent",
-    "default_popup": "popup.html",
-    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
-  },
+  "version": "2.0.0",
+  "description": "Assombrit les sites clairs en recalculant leurs couleurs. Se retire des sites déjà sombres et de ceux qu'une autre extension gère.",
+  "minimum_chrome_version": "120",
+  "action": { "default_title": "Mode sombre", "default_popup": "menu.html", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["storage", "activeTab"],
+  "options_page": "sites.html",
+  "background": { "service_worker": "fond.js" },
+  "permissions": ["storage", "activeTab", "management", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
-      "js": ["content.js"],
+      "js": ["commun.js", "sous-moteurs/voisins.js", "sous-moteurs/constat.js", "sous-moteurs/aiguilleur.js"],
       "run_at": "document_start",
       "all_frames": true
     }
   ],
   "commands": {
-    "toggle-site": {
-      "suggested_key": { "default": "Alt+Shift+D" },
-      "description": "Activer / désactiver le mode sombre sur ce site"
-    }
+    "toggle-site": { "suggested_key": { "default": "Alt+Shift+D" }, "description": "Activer / désactiver le mode sombre sur ce site" }
   }
 }
